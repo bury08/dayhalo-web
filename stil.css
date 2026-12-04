@@ -120,8 +120,8 @@ a.store:hover { text-decoration: none; transform: translateY(-2px); border-color
 @keyframes float { 50% { transform: translateY(-14px); } }
 
 /* Ring beim Scrollen */
-.story { position: relative; height: 620vh; }
-.story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+.story { position: relative; height: 440vh; }
+.story-sticky { position: sticky; top: var(--nav-h, 59px); height: calc(100vh - var(--nav-h, 59px)); height: calc(100svh - var(--nav-h, 59px)); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
 .ring-box { position: relative; width: min(520px, 44vw); aspect-ratio: 1; margin: 0 auto; }
 .ring-box svg { position: relative; width: 100%; height: 100%; overflow: visible; }
 .ring-glow { position: absolute; inset: 4%; border-radius: 50%; opacity: .08; will-change: opacity; pointer-events: none;
@@ -133,8 +133,8 @@ a.store:hover { text-decoration: none; transform: translateY(-2px); border-color
 .ring-center .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 17px; margin-top: 2px; }
 .ring-center > div { transition: opacity .35s, transform .35s; }
 .ring-center.swap > div { opacity: 0; transform: scale(.96); }
-.steps { position: relative; min-height: 340px; }
-.step { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.steps { display: grid; }
+.step { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s; pointer-events: none; }
 .step.on { opacity: 1; transform: none; pointer-events: auto; }
 .step .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.06); }
 .step .tag i { width: 10px; height: 10px; border-radius: 50%; }
@@ -226,11 +226,11 @@ footer.site nav a { color: var(--muted); }
   .hero .lead { margin-left: auto; margin-right: auto; }
   .hero-actions, .facts, .stores { justify-content: center; }
   .hero-phone { width: min(270px, 68vw); }
-  .story-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 8px; align-content: center; text-align: center; }
-  .ring-box { width: min(78vw, 46vh); }
-  .steps { min-height: 230px; }
-  .step p { margin: 0 auto; font-size: 17px; }
-  .step h2 { margin: 12px 0 10px; }
+  .story-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 14px; align-content: center; justify-items: center; text-align: center; }
+  .ring-box { width: min(74vw, 40svh); }
+  .step p { margin: 0 auto; font-size: 16px; }
+  .step h2 { font-size: 28px; margin: 10px 0 8px; }
+  .step .tag { font-size: 14px; padding: 5px 11px; }
   .grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
   .gallery figure { scroll-snap-align: center; }

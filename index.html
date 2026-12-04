@@ -228,22 +228,22 @@
   const NS = "http://www.w3.org/2000/svg";
   // Ein Beispieltag: Beginn und Länge in Minuten ab Mitternacht, dazu der Abschnitt beim Scrollen (0 bis 1).
   const parts = [
-    { color: "#8C8FF0", start: 1380, len: 450, from: .07, to: .22 },
-    { color: "#8B95A5", start: 435,  len: 30,  from: .25, to: .28 },
-    { color: "#F2B544", start: 480,  len: 540, from: .28, to: .42 },
-    { color: "#8B95A5", start: 1020, len: 30,  from: .42, to: .45 },
-    { color: "#F07A50", start: 1060, len: 80,  from: .50, to: .59 },
-    { color: "#3FC8A0", start: 1145, len: 115, from: .64, to: .71 },
-    { color: "#4FD1D9", start: 1270, len: 50,  from: .71, to: .76 },
+    { color: "#8C8FF0", start: 1380, len: 450, from: .03, to: .20 },
+    { color: "#8B95A5", start: 435,  len: 30,  from: .20, to: .23 },
+    { color: "#F2B544", start: 480,  len: 540, from: .23, to: .40 },
+    { color: "#8B95A5", start: 1020, len: 30,  from: .40, to: .43 },
+    { color: "#F07A50", start: 1060, len: 80,  from: .43, to: .55 },
+    { color: "#3FC8A0", start: 1145, len: 115, from: .55, to: .66 },
+    { color: "#4FD1D9", start: 1270, len: 50,  from: .66, to: .72 },
   ];
-  const quotaRange = [.82, .94], quotaValue = 79;
+  const quotaRange = [.72, .92], quotaValue = 79;
   const steps = [
     { at: 0,   label: "Jetzt",       title: "Dein Tag", time: "24 Stunden",      color: "#F2F4F7" },
-    { at: .06, label: "Nachts",      title: "Schlaf",   time: "23:00 – 06:30",   color: "#8C8FF0" },
-    { at: .24, label: "Tagsüber",    title: "Arbeit",   time: "08:00 – 17:00",   color: "#F2B544" },
-    { at: .48, label: "Vorschlag",   title: "Sport",    time: "17:40 – 19:00",   color: "#F07A50" },
-    { at: .62, label: "Am Abend",    title: "Familie",  time: "19:05 – 21:00",   color: "#3FC8A0" },
-    { at: .80, label: "Diese Woche", title: "79 %",     time: "Ziel erreicht",   color: "#3FC8A0" },
+    { at: .02, label: "Nachts",      title: "Schlaf",   time: "23:00 – 06:30",   color: "#8C8FF0" },
+    { at: .20, label: "Tagsüber",    title: "Arbeit",   time: "08:00 – 17:00",   color: "#F2B544" },
+    { at: .43, label: "Vorschlag",   title: "Sport",    time: "17:40 – 19:00",   color: "#F07A50" },
+    { at: .55, label: "Am Abend",    title: "Familie",  time: "19:05 – 21:00",   color: "#3FC8A0" },
+    { at: .72, label: "Diese Woche", title: "79 %",     time: "Ziel erreicht",   color: "#3FC8A0" },
   ];
 
   const segs = document.getElementById("segments"), glow = document.getElementById("glow");
@@ -266,10 +266,13 @@
   let current = 0, shown = -1, target = 0, running = false, last = 0;
 
   // Wo man gerade auf der Seite ist (0 bis 1). Der Ring läuft dem weich hinterher, statt zu springen.
+  const sticky = story.querySelector(".story-sticky"), nav = document.querySelector(".nav");
   function measure() {
+    const navH = nav ? nav.offsetHeight : 0;
+    document.documentElement.style.setProperty("--nav-h", navH + "px");
     const rect = story.getBoundingClientRect();
-    const total = story.offsetHeight - innerHeight;
-    target = clamp(-rect.top / total);
+    const total = story.offsetHeight - sticky.offsetHeight;
+    target = clamp((navH - rect.top) / total);
   }
   function tick(time) {
     const dt = last ? Math.min(64, time - last) : 16;
@@ -306,7 +309,7 @@
     quota.setAttribute("stroke-dasharray", `${(quotaValue * q).toFixed(2)} 100`);
     quotaTrack.setAttribute("opacity", q > 0 ? 1 : 0);
     quota.setAttribute("opacity", q > 0 ? 1 : 0);
-    glow.style.opacity = (0.08 + 0.42 * clamp(p / 0.76)).toFixed(3);
+    glow.style.opacity = (0.08 + 0.42 * clamp(p / 0.72)).toFixed(3);
 
     let index = 0;
     steps.forEach((s, i) => { if (p >= s.at) index = i; });
