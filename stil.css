@@ -90,6 +90,18 @@ h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; margin: 0; }
 }
 .hero .lead { margin: 24px 0 32px; max-width: 560px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.stores { display: flex; gap: 12px; flex-wrap: wrap; }
+.store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 168px; height: 56px; padding: 0 20px; border-radius: 14px;
+  background: #000; color: #fff; border: 1px solid rgba(255,255,255,.28); line-height: 1.1; transition: transform .2s, border-color .2s; }
+.store small { font-size: 11px; letter-spacing: .02em; opacity: .8; }
+.store b { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+a.store:hover { text-decoration: none; transform: translateY(-2px); border-color: rgba(255,255,255,.55); }
+.store.soon { cursor: default; border-style: dashed; }
+.more-link { display: inline-block; margin-top: 18px; color: var(--muted); font-weight: 600; }
+.more-link:hover { color: var(--fg); text-decoration: none; }
+.soon-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.soon-note { color: var(--muted); margin-top: 18px; }
 .facts { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 34px; color: var(--muted); font-size: 15px; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; }
 .facts i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -109,9 +121,12 @@ h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; margin: 0; }
 
 /* Ring beim Scrollen */
 .story { position: relative; height: 620vh; }
-.story-sticky { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+.story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
 .ring-box { position: relative; width: min(520px, 44vw); aspect-ratio: 1; margin: 0 auto; }
-.ring-box svg { width: 100%; height: 100%; overflow: visible; }
+.ring-box svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+.ring-glow { position: absolute; inset: 4%; border-radius: 50%; opacity: .08; will-change: opacity; pointer-events: none;
+  background: conic-gradient(from 300deg, var(--sleep), var(--work) 25%, var(--work) 45%, var(--hobby) 55%, var(--family) 62%, var(--appointment) 68%, var(--sleep) 80%);
+  filter: blur(46px); }
 .ring-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
 .ring-center .label { color: var(--muted); font-size: 15px; }
 .ring-center .title { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.02em; transition: color .4s; }
@@ -125,9 +140,6 @@ h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; margin: 0; }
 .step .tag i { width: 10px; height: 10px; border-radius: 50%; }
 .step h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 800; margin: 18px 0 14px; }
 .step p { color: var(--muted); font-size: 19px; margin: 0; max-width: 480px; }
-.progress { display: flex; gap: 6px; margin-top: 28px; }
-.progress b { height: 4px; flex: 0 0 26px; border-radius: 4px; background: rgba(255,255,255,.12); transition: background .4s, flex-basis .4s; }
-.progress b.on { background: var(--fg); flex-basis: 44px; }
 
 /* Abschnitte */
 section.block { padding: 120px 0; }
@@ -212,14 +224,13 @@ footer.site nav a { color: var(--muted); }
   .nav .pill { margin-left: auto; }
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 48px; min-height: 0; }
   .hero .lead { margin-left: auto; margin-right: auto; }
-  .hero-actions, .facts { justify-content: center; }
+  .hero-actions, .facts, .stores { justify-content: center; }
   .hero-phone { width: min(270px, 68vw); }
   .story-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 8px; align-content: center; text-align: center; }
   .ring-box { width: min(78vw, 46vh); }
   .steps { min-height: 230px; }
   .step p { margin: 0 auto; font-size: 17px; }
   .step h2 { margin: 12px 0 10px; }
-  .progress { justify-content: center; margin-top: 18px; }
   .grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
   .gallery figure { scroll-snap-align: center; }

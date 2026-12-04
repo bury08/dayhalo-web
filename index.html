@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dayhalo – Dein Tag als 24-Stunden-Ring</title>
-<meta name="description" content="Dayhalo zeigt deinen ganzen Tag als Ring: Arbeit oder Schicht, Schlaf, Wege, Termine und Zeit für dich. Ohne Konto, ohne Werbung, alles bleibt auf deinem iPhone.">
+<meta name="description" content="Dayhalo zeigt deinen ganzen Tag als Ring: Arbeit oder Schicht, Schlaf, Wege, Termine und Zeit für dich.">
 <meta name="theme-color" content="#0C1018">
 <meta property="og:title" content="Dayhalo – Dein Tag als 24-Stunden-Ring">
-<meta property="og:description" content="Arbeit, Schicht, Schlaf, Termine und Zeit für dich in einem Ring. Ohne Konto, ohne Werbung.">
+<meta property="og:description" content="Arbeit, Schicht, Schlaf, Termine und Zeit für dich in einem Ring.">
 <meta property="og:image" content="https://dayhalo.app/bilder/icon.png">
 <link rel="icon" href="bilder/favicon.png">
 <link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
@@ -26,7 +26,7 @@
       <a href="#daten">Deine Daten</a>
       <a href="#hilfe">Hilfe</a>
     </nav>
-    <span class="pill">Bald im App Store</span>
+    <a class="pill" href="#laden">Bald im App Store</a>
   </div>
 </header>
 
@@ -34,17 +34,17 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow">Für iPhone · Kostenlos</div>
+        <div class="eyebrow"><span class="soon-dot"></span>Demnächst verfügbar · Kostenlos</div>
         <h1 style="margin-top:14px">Dein ganzer Tag.<br><span class="ring-word">Ein Ring.</span></h1>
         <p class="lead">Arbeit oder Schicht, Schlaf, Wege, Termine und Zeit für dich: Dayhalo zeigt alles auf einen Blick, als Ring über 24 Stunden. In einer Minute eingerichtet.</p>
         <div class="hero-actions">
-          <span class="pill">Bald im App Store</span>
-          <a class="pill ghost" href="#ring">So funktioniert’s ↓</a>
+          <div class="stores"><span class="store soon" aria-label="Demnächst im App Store, noch nicht verfügbar"><small>Demnächst im</small><b>App Store</b></span><span class="store soon" aria-label="Demnächst bei Google Play, noch nicht verfügbar"><small>Demnächst bei</small><b>Google Play</b></span></div>
         </div>
+        <a class="more-link" href="#ring">So funktioniert’s ↓</a>
         <div class="facts">
-          <span><i style="background:var(--family)"></i>Ohne Konto</span>
-          <span><i style="background:var(--work)"></i>Ohne Werbung</span>
-          <span><i style="background:var(--sleep)"></i>Alles bleibt auf deinem iPhone</span>
+          <span><i style="background:var(--work)"></i>Für feste Zeiten und Schichten</span>
+          <span><i style="background:var(--family)"></i>Erinnert dich rechtzeitig</span>
+          <span><i style="background:var(--sleep)"></i>In 6 Sprachen</span>
         </div>
       </div>
       <div class="hero-phone">
@@ -57,12 +57,9 @@
   <section class="story" id="ring" aria-label="Ein Tag in Dayhalo">
     <div class="story-sticky">
       <div class="ring-box">
+        <div class="ring-glow" id="glow" aria-hidden="true"></div>
         <svg viewBox="-200 -200 400 400" aria-hidden="true">
-          <defs>
-            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-          </defs>
           <circle r="150" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="34"/>
-          <g id="glows" filter="url(#soft)" opacity=".55" transform="rotate(-90)"></g>
           <g id="segments" transform="rotate(-90)"></g>
           <circle id="quota-track" r="112" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10" opacity="0"/>
           <circle id="quota" r="112" fill="none" stroke="#3FC8A0" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/>
@@ -106,7 +103,6 @@
             <p>Hake sie ab, sieh deine Serien wachsen und deine Quote für Tag, Woche, Monat und Jahr. Oder hör mit etwas auf: Dayhalo zählt die Tage für dich.</p>
           </article>
         </div>
-        <div class="progress" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div>
       </div>
     </div>
   </section>
@@ -178,8 +174,8 @@
           <p style="margin-top:18px"><a href="datenschutz.html">Datenschutzerklärung lesen →</a></p>
         </div>
         <ul class="checks">
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Kein Konto</b><span>Kein Passwort, keine E-Mail-Adresse.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Keine Werbung, kein Tracking</b><span>Keine Analyse-Werkzeuge, nichts wird verkauft.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Du entscheidest</b><span>Kalender, Mitteilungen und Teilen schaltest du selbst ein und aus.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Nur, was nötig ist</b><span>Dayhalo fragt nur nach dem, was es für deinen Tag braucht.</span></div></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Sicherung als Datei</b><span>Wann immer du willst, zum Beispiel für ein neues iPhone.</span></div></li>
         </ul>
       </div>
@@ -208,12 +204,13 @@
     </div>
   </section>
 
-  <section class="cta">
+  <section class="cta" id="laden">
     <div class="wrap reveal">
       <img src="bilder/icon.png" alt="">
       <h2>Bereit für deinen Tag?</h2>
       <p class="lead">Fragen oder Ideen? Schreib mir gern: <a href="mailto:support@dayhalo.app">support@dayhalo.app</a></p>
-      <div class="hero-actions"><span class="pill">Bald im App Store</span></div>
+      <p class="soon-note">Dayhalo ist demnächst verfügbar, zuerst für iPhone, danach für Android.</p>
+      <div class="hero-actions"><div class="stores"><span class="store soon" aria-label="Demnächst im App Store, noch nicht verfügbar"><small>Demnächst im</small><b>App Store</b></span><span class="store soon" aria-label="Demnächst bei Google Play, noch nicht verfügbar"><small>Demnächst bei</small><b>Google Play</b></span></div></div>
     </div>
   </section>
 </main>
@@ -249,7 +246,7 @@
     { at: .80, label: "Diese Woche", title: "79 %",     time: "Ziel erreicht",   color: "#3FC8A0" },
   ];
 
-  const segs = document.getElementById("segments"), glows = document.getElementById("glows");
+  const segs = document.getElementById("segments"), glow = document.getElementById("glow");
   const make = (group, part, width) => {
     const c = document.createElementNS(NS, "circle");
     c.setAttribute("r", 150); c.setAttribute("fill", "none");
@@ -258,27 +255,44 @@
     c.setAttribute("stroke-dashoffset", -part.start);
     group.appendChild(c); return c;
   };
-  parts.forEach(p => { p.el = make(segs, p, 34); p.glow = make(glows, p, 30); });
+  parts.forEach(p => { p.el = make(segs, p, 34); });
 
   const story = document.getElementById("ring");
   const now = document.getElementById("now"), quota = document.getElementById("quota"), quotaTrack = document.getElementById("quota-track");
   const center = document.getElementById("center"), cl = document.getElementById("c-label"), ct = document.getElementById("c-title"), cti = document.getElementById("c-time");
-  const stepEls = [...document.querySelectorAll(".step")], dots = [...document.querySelectorAll(".progress b")];
+  const stepEls = [...document.querySelectorAll(".step")];
   const clamp = v => Math.max(0, Math.min(1, v));
-  let current = 0, ticking = false;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, shown = -1, target = 0, running = false, last = 0;
 
-  function render() {
-    ticking = false;
+  // Wo man gerade auf der Seite ist (0 bis 1). Der Ring läuft dem weich hinterher, statt zu springen.
+  function measure() {
     const rect = story.getBoundingClientRect();
     const total = story.offsetHeight - innerHeight;
-    const p = clamp(-rect.top / total);
+    target = clamp(-rect.top / total);
+  }
+  function tick(time) {
+    const dt = last ? Math.min(64, time - last) : 16;
+    last = time;
+    const diff = target - shown;
+    if (calm || shown < 0 || Math.abs(diff) < 0.0004) shown = target;
+    else shown += diff * (1 - Math.pow(0.86, dt / 16.7));
+    render(shown);
+    if (shown !== target) requestAnimationFrame(tick);
+    else { running = false; last = 0; }
+  }
+  function wake() {
+    measure();
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  function render(p) {
     let cursor = null;
     for (const part of parts) {
       const t = clamp((p - part.from) / (part.to - part.from));
       const d = (part.len * t).toFixed(2);
       const dash = `${d} ${1440 - d}`;
       part.el.setAttribute("stroke-dasharray", dash);
-      part.glow.setAttribute("stroke-dasharray", dash);
       if (t > 0) cursor = (part.start + part.len * t) % 1440;
     }
     if (cursor === null) { now.setAttribute("opacity", 0); }
@@ -292,13 +306,13 @@
     quota.setAttribute("stroke-dasharray", `${(quotaValue * q).toFixed(2)} 100`);
     quotaTrack.setAttribute("opacity", q > 0 ? 1 : 0);
     quota.setAttribute("opacity", q > 0 ? 1 : 0);
+    glow.style.opacity = (0.08 + 0.42 * clamp(p / 0.76)).toFixed(3);
 
     let index = 0;
     steps.forEach((s, i) => { if (p >= s.at) index = i; });
     if (index !== current) {
       current = index;
       stepEls.forEach((el, i) => el.classList.toggle("on", i === index));
-      dots.forEach((el, i) => el.classList.toggle("on", i === index));
       center.classList.add("swap");
       setTimeout(() => {
         const s = steps[index];
@@ -307,9 +321,9 @@
       }, 180);
     }
   }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
-  addEventListener("resize", render);
-  render();
+  addEventListener("scroll", wake, { passive: true });
+  addEventListener("resize", wake);
+  wake();
 
   // Abschnitte blenden beim Scrollen weich ein.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
