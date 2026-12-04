@@ -2,35 +2,321 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dayhalo – Hilfe</title>
-<style>
-:root { color-scheme: light dark; --fg:#10141C; --muted:#566070; --bg:#F4F6F9; --card:#fff; --line:#C9D0DA; --accent:#13906F; }
-@media (prefers-color-scheme: dark) { :root { --fg:#F2F4F7; --muted:#A7B0BF; --bg:#10141C; --card:#1B2230; --line:#3A4454; --accent:#3FC8A0; } }
-body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-h1 { font-size:30px; line-height:1.2; } h2 { font-size:21px; margin-top:36px; } h3 { font-size:18px; }
-a { color:var(--accent); } p, li { color:var(--fg); }
-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; font-size:15px; }
-th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
-footer { margin-top:48px; color:var(--muted); font-size:14px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dayhalo – Dein Tag als 24-Stunden-Ring</title>
+<meta name="description" content="Dayhalo zeigt deinen ganzen Tag als Ring: Arbeit oder Schicht, Schlaf, Wege, Termine und Zeit für dich. Ohne Konto, ohne Werbung, alles bleibt auf deinem iPhone.">
+<meta name="theme-color" content="#0C1018">
+<meta property="og:title" content="Dayhalo – Dein Tag als 24-Stunden-Ring">
+<meta property="og:description" content="Arbeit, Schicht, Schlaf, Termine und Zeit für dich in einem Ring. Ohne Konto, ohne Werbung.">
+<meta property="og:image" content="https://dayhalo.app/bilder/icon.png">
+<link rel="icon" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<main>
-<h1>Dayhalo – Hilfe</h1>
-<p>Dayhalo zeigt deinen Tag als 24-Stunden-Ring: Arbeit oder Schicht, Schlaf, Wege, Termine und freie Zeit. Alles bleibt auf deinem iPhone.</p>
-<h2>Häufige Fragen</h2>
-<p><strong>Brauche ich ein Konto?</strong><br>Nein. Dayhalo funktioniert ohne Konto, ohne Passwort und ohne E-Mail-Adresse.</p>
-<p><strong>Wo sind meine Daten?</strong><br>Nur auf deinem iPhone. Unter „Einstellungen“ → „Deine Daten“ kannst du mit „Daten sichern“ eine Sicherungsdatei erstellen und sie mit „Daten laden“ auf einem anderen iPhone einlesen.</p>
-<p><strong>Ich habe ein neues iPhone. Sind meine Daten weg?</strong><br>Nein, wenn du das neue iPhone aus einem iCloud-Backup oder mit Schnellstart einrichtest. Sonst hilft die Sicherungsdatei.</p>
-<p><strong>Wie ändere ich meine Arbeitszeiten oder Schichten?</strong><br>Über „Einstellungen“ oben rechts auf „Heute“. Einzelne Tage änderst du im Kalender mit „Tag ändern“ oder „Tage anmalen“.</p>
-<p><strong>Ich bekomme keine Erinnerungen.</strong><br>Prüfe in den iPhone-Einstellungen unter „Mitteilungen“ → „Dayhalo“, ob Mitteilungen erlaubt sind, und im Tab „Erinnerungen“, ob die Art eingeschaltet ist.</p>
-<p><strong>Wie lösche ich alles?</strong><br>Lösche die App. Dann sind alle Daten auf dem iPhone weg. Sicherungsdateien, die du selbst angelegt hast, löschst du dort, wo du sie abgelegt hast.</p>
-<h2>Kontakt</h2>
-<p>Schreib mir gern: support@dayhalo.app</p>
-<p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a> · <a href="privacy.html">Privacy (English)</a></p>
-<footer><a href="index.html">Hilfe</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="privacy.html">Privacy</a> · <a href="impressum.html">Impressum</a></footer>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="bilder/icon.png" alt="">Dayhalo</a>
+    <nav class="nav-links">
+      <a href="#ring">So funktioniert’s</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#daten">Deine Daten</a>
+      <a href="#hilfe">Hilfe</a>
+    </nav>
+    <span class="pill">Bald im App Store</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Für iPhone · Kostenlos</div>
+        <h1 style="margin-top:14px">Dein ganzer Tag.<br><span class="ring-word">Ein Ring.</span></h1>
+        <p class="lead">Arbeit oder Schicht, Schlaf, Wege, Termine und Zeit für dich: Dayhalo zeigt alles auf einen Blick, als Ring über 24 Stunden. In einer Minute eingerichtet.</p>
+        <div class="hero-actions">
+          <span class="pill">Bald im App Store</span>
+          <a class="pill ghost" href="#ring">So funktioniert’s ↓</a>
+        </div>
+        <div class="facts">
+          <span><i style="background:var(--family)"></i>Ohne Konto</span>
+          <span><i style="background:var(--work)"></i>Ohne Werbung</span>
+          <span><i style="background:var(--sleep)"></i>Alles bleibt auf deinem iPhone</span>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <div class="phone"><img src="bilder/01_heute.jpg" alt="Dayhalo auf dem iPhone: der Tag als Ring mit Arbeit, Schlaf und Weg" width="660" height="1434"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Der Ring füllt sich beim Scrollen -->
+  <section class="story" id="ring" aria-label="Ein Tag in Dayhalo">
+    <div class="story-sticky">
+      <div class="ring-box">
+        <svg viewBox="-200 -200 400 400" aria-hidden="true">
+          <defs>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <circle r="150" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="34"/>
+          <g id="glows" filter="url(#soft)" opacity=".55" transform="rotate(-90)"></g>
+          <g id="segments" transform="rotate(-90)"></g>
+          <circle id="quota-track" r="112" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10" opacity="0"/>
+          <circle id="quota" r="112" fill="none" stroke="#3FC8A0" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/>
+          <g fill="#7D8798" font-size="13" font-weight="600" text-anchor="middle" font-family="-apple-system, sans-serif">
+            <text x="0" y="-180">0</text><text x="186" y="5">6</text><text x="0" y="192">12</text><text x="-186" y="5">18</text>
+          </g>
+          <circle id="now" r="11" fill="#F2F4F7" stroke="#0C1018" stroke-width="5" opacity="0"/>
+        </svg>
+        <div class="ring-center" id="center"><div><div class="label" id="c-label">Jetzt</div><div class="title" id="c-title">Dein Tag</div><div class="time" id="c-time">24 Stunden</div></div></div>
+      </div>
+      <div>
+        <div class="steps">
+          <article class="step on">
+            <span class="tag"><i style="background:var(--fg)"></i>Ein Tag in Dayhalo</span>
+            <h2>24 Stunden auf einen Blick.</h2>
+            <p>Mitternacht oben, Mittag unten. Scroll weiter und sieh zu, wie sich ein ganz normaler Tag füllt.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--sleep)"></i>Schlaf</span>
+            <h2>Schlaf, der zu deinem Tag passt.</h2>
+            <p>Dayhalo rechnet aus, wann du schlafen gehen solltest: passend zu Frühschicht, Nachtschicht oder freiem Tag. Und erinnert dich rechtzeitig.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--work)"></i>Arbeit und Wege</span>
+            <h2>Arbeit oder Schicht.</h2>
+            <p>Feste Zeiten, Gleitzeit oder Früh-, Spät- und Nachtschicht. Deinen Weg rechnet Dayhalo gleich mit ein, Überstunden und Urlaub auch.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--hobby)"></i>Zeit für dich</span>
+            <h2>Zeit für das, was dir wichtig ist.</h2>
+            <p>Dayhalo findet freie Lücken und schlägt sie dir vor, zum Beispiel für Sport, Lesen oder Freunde. Du entscheidest.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--family)"></i>Familie und Termine</span>
+            <h2>Familie und Termine.</h2>
+            <p>Termine aus deinem iPhone-Kalender, auch von Google oder Outlook, stehen direkt im Ring. Deinen Plan teilst du auf Wunsch mit der Familie.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--accent)"></i>Gewohnheiten</span>
+            <h2>Und deine Gewohnheiten?</h2>
+            <p>Hake sie ab, sieh deine Serien wachsen und deine Quote für Tag, Woche, Monat und Jahr. Oder hör mit etwas auf: Dayhalo zählt die Tage für dich.</p>
+          </article>
+        </div>
+        <div class="progress" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="funktionen">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Funktionen</div>
+        <h2>Für jede Lebenssituation.</h2>
+        <p class="lead">Ob Schicht, Büro, Schule, Studium, Elternzeit oder Rente: Dayhalo fragt einmal kurz, was du gerade machst, und baut daraus deinen Tag.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(242,181,68,.16);color:var(--work)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Schichten und Kalender</h3>
+          <p>Schichtmodelle als Vorlage oder selbst eingestellt. Urlaub, Krankheit, Tausch und Bringschichten mit wenigen Tipps. Feiertage und Schulferien für dein Bundesland.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(140,143,240,.16);color:var(--sleep)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+          <h3>Schlaf mit Plan</h3>
+          <p>Wann du ins Bett solltest, passend zu deiner nächsten Schicht. Auf Wunsch mit deinen echten Nächten aus Apple Health.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(240,122,80,.16);color:var(--hobby)"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
+          <h3>Vorschläge für freie Zeit</h3>
+          <p>Sag, wofür du mehr Zeit möchtest. Dayhalo sucht passende Lücken, rechnet die Anfahrt ein und fragt danach: Gemacht?</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(63,200,160,.16);color:var(--accent)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div>
+          <h3>Gewohnheiten und Quote <span class="badge-new">Neu</span></h3>
+          <p>Abhaken, Serien sammeln und sehen, wie viel Prozent du schaffst. Wichtiges zählt stärker. Mit einem Tipp für Tag, Woche, Monat oder Jahr.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(79,209,217,.16);color:var(--appointment)"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div>
+          <h3>Erinnerungen und Widget</h3>
+          <p>Erinnerungen ans Losgehen und ans Schlafengehen. Ein Widget für Home- und Sperrbildschirm und eine Live-Anzeige mit Countdown.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(255,154,165,.16);color:var(--faith)"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div>
+          <h3>Glaube, wenn du möchtest</h3>
+          <p>Freiwillige Erinnerungen an Gebet oder Meditation, für alle Glaubensrichtungen. Auf Wunsch diskret.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">So sieht es aus</div>
+        <h2>Schön einfach.</h2>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><div class="phone"><img src="bilder/01_heute.jpg" alt="Heute: der Tag als Ring" loading="lazy" width="660" height="1434"></div><figcaption><b>Heute</b>Was gerade dran ist und was als Nächstes kommt.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="bilder/02_kalender.jpg" alt="Kalender mit Schichten" loading="lazy" width="660" height="1434"></div><figcaption><b>Kalender</b>Schichten, Urlaub und Feiertage im Monat.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="bilder/03_vorschlag.jpg" alt="Vorschlag für freie Zeit" loading="lazy" width="660" height="1434"></div><figcaption><b>Vorschläge</b>Freie Zeit für Sport, Lesen oder Familie.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="bilder/04_aufhoeren.jpg" alt="Eine Woche rauchfrei" loading="lazy" width="660" height="1434"></div><figcaption><b>Aufhören</b>Tage zählen, Geld sparen, Ziele feiern.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="daten">
+    <div class="wrap">
+      <div class="privacy reveal">
+        <div>
+          <div class="eyebrow">Deine Daten</div>
+          <h2>Deine Daten gehören dir.</h2>
+          <p class="lead">Dayhalo hat keinen eigenen Server. Was du eingibst, bleibt auf deinem iPhone. Nicht einmal ich als Entwickler sehe es.</p>
+          <p style="margin-top:18px"><a href="datenschutz.html">Datenschutzerklärung lesen →</a></p>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Kein Konto</b><span>Kein Passwort, keine E-Mail-Adresse.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Keine Werbung, kein Tracking</b><span>Keine Analyse-Werkzeuge, nichts wird verkauft.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Sicherung als Datei</b><span>Wann immer du willst, zum Beispiel für ein neues iPhone.</span></div></li>
+        </ul>
+      </div>
+      <div class="head reveal" style="margin-top:100px;margin-bottom:0">
+        <div class="eyebrow">Sprachen</div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px)">In deiner Sprache.</h2>
+        <div class="langs"><span>Deutsch</span><span>English</span><span>Türkçe</span><span>العربية</span><span>Italiano</span><span>Polski</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hilfe" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Hilfe</div>
+        <h2>Häufige Fragen.</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Brauche ich ein Konto?</summary><p>Nein. Dayhalo funktioniert ohne Konto, ohne Passwort und ohne E-Mail-Adresse.</p></details>
+        <details><summary>Wo sind meine Daten?</summary><p>Nur auf deinem iPhone. Unter „Einstellungen“ → „Deine Daten“ kannst du mit „Daten sichern“ eine Sicherungsdatei erstellen und sie mit „Daten laden“ auf einem anderen iPhone einlesen.</p></details>
+        <details><summary>Ich habe ein neues iPhone. Sind meine Daten weg?</summary><p>Nein, wenn du das neue iPhone aus einem iCloud-Backup oder mit Schnellstart einrichtest. Sonst hilft die Sicherungsdatei.</p></details>
+        <details><summary>Wie ändere ich meine Arbeitszeiten oder Schichten?</summary><p>Über „Einstellungen“ oben rechts auf „Heute“. Einzelne Tage änderst du im Kalender mit „Tag ändern“ oder „Tage anmalen“.</p></details>
+        <details><summary>Ich bekomme keine Erinnerungen.</summary><p>Prüfe in den iPhone-Einstellungen unter „Mitteilungen“ → „Dayhalo“, ob Mitteilungen erlaubt sind, und im Tab „Erinnerungen“, ob die Art eingeschaltet ist.</p></details>
+        <details><summary>Wie lösche ich alles?</summary><p>Lösche die App. Dann sind alle Daten auf dem iPhone weg. Sicherungsdateien, die du selbst angelegt hast, löschst du dort, wo du sie abgelegt hast.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <img src="bilder/icon.png" alt="">
+      <h2>Bereit für deinen Tag?</h2>
+      <p class="lead">Fragen oder Ideen? Schreib mir gern: <a href="mailto:support@dayhalo.app">support@dayhalo.app</a></p>
+      <div class="hero-actions"><span class="pill">Bald im App Store</span></div>
+    </div>
+  </section>
 </main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="bilder/icon.png" alt="">Dayhalo</a>
+    <span>© 2026 SHN Studio</span>
+    <nav><a href="index.html#hilfe">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a><a href="mailto:support@dayhalo.app">support@dayhalo.app</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  // Ein Beispieltag: Beginn und Länge in Minuten ab Mitternacht, dazu der Abschnitt beim Scrollen (0 bis 1).
+  const parts = [
+    { color: "#8C8FF0", start: 1380, len: 450, from: .07, to: .22 },
+    { color: "#8B95A5", start: 435,  len: 30,  from: .25, to: .28 },
+    { color: "#F2B544", start: 480,  len: 540, from: .28, to: .42 },
+    { color: "#8B95A5", start: 1020, len: 30,  from: .42, to: .45 },
+    { color: "#F07A50", start: 1060, len: 80,  from: .50, to: .59 },
+    { color: "#3FC8A0", start: 1145, len: 115, from: .64, to: .71 },
+    { color: "#4FD1D9", start: 1270, len: 50,  from: .71, to: .76 },
+  ];
+  const quotaRange = [.82, .94], quotaValue = 79;
+  const steps = [
+    { at: 0,   label: "Jetzt",       title: "Dein Tag", time: "24 Stunden",      color: "#F2F4F7" },
+    { at: .06, label: "Nachts",      title: "Schlaf",   time: "23:00 – 06:30",   color: "#8C8FF0" },
+    { at: .24, label: "Tagsüber",    title: "Arbeit",   time: "08:00 – 17:00",   color: "#F2B544" },
+    { at: .48, label: "Vorschlag",   title: "Sport",    time: "17:40 – 19:00",   color: "#F07A50" },
+    { at: .62, label: "Am Abend",    title: "Familie",  time: "19:05 – 21:00",   color: "#3FC8A0" },
+    { at: .80, label: "Diese Woche", title: "79 %",     time: "Ziel erreicht",   color: "#3FC8A0" },
+  ];
+
+  const segs = document.getElementById("segments"), glows = document.getElementById("glows");
+  const make = (group, part, width) => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", 150); c.setAttribute("fill", "none");
+    c.setAttribute("stroke", part.color); c.setAttribute("stroke-width", width);
+    c.setAttribute("pathLength", 1440); c.setAttribute("stroke-dasharray", "0 1440");
+    c.setAttribute("stroke-dashoffset", -part.start);
+    group.appendChild(c); return c;
+  };
+  parts.forEach(p => { p.el = make(segs, p, 34); p.glow = make(glows, p, 30); });
+
+  const story = document.getElementById("ring");
+  const now = document.getElementById("now"), quota = document.getElementById("quota"), quotaTrack = document.getElementById("quota-track");
+  const center = document.getElementById("center"), cl = document.getElementById("c-label"), ct = document.getElementById("c-title"), cti = document.getElementById("c-time");
+  const stepEls = [...document.querySelectorAll(".step")], dots = [...document.querySelectorAll(".progress b")];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let current = 0, ticking = false;
+
+  function render() {
+    ticking = false;
+    const rect = story.getBoundingClientRect();
+    const total = story.offsetHeight - innerHeight;
+    const p = clamp(-rect.top / total);
+    let cursor = null;
+    for (const part of parts) {
+      const t = clamp((p - part.from) / (part.to - part.from));
+      const d = (part.len * t).toFixed(2);
+      const dash = `${d} ${1440 - d}`;
+      part.el.setAttribute("stroke-dasharray", dash);
+      part.glow.setAttribute("stroke-dasharray", dash);
+      if (t > 0) cursor = (part.start + part.len * t) % 1440;
+    }
+    if (cursor === null) { now.setAttribute("opacity", 0); }
+    else {
+      const a = cursor / 1440 * 2 * Math.PI - Math.PI / 2;
+      now.setAttribute("cx", (150 * Math.cos(a)).toFixed(2));
+      now.setAttribute("cy", (150 * Math.sin(a)).toFixed(2));
+      now.setAttribute("opacity", 1);
+    }
+    const q = clamp((p - quotaRange[0]) / (quotaRange[1] - quotaRange[0]));
+    quota.setAttribute("stroke-dasharray", `${(quotaValue * q).toFixed(2)} 100`);
+    quotaTrack.setAttribute("opacity", q > 0 ? 1 : 0);
+    quota.setAttribute("opacity", q > 0 ? 1 : 0);
+
+    let index = 0;
+    steps.forEach((s, i) => { if (p >= s.at) index = i; });
+    if (index !== current) {
+      current = index;
+      stepEls.forEach((el, i) => el.classList.toggle("on", i === index));
+      dots.forEach((el, i) => el.classList.toggle("on", i === index));
+      center.classList.add("swap");
+      setTimeout(() => {
+        const s = steps[index];
+        cl.textContent = s.label; ct.textContent = s.title; cti.textContent = s.time; ct.style.color = s.color;
+        center.classList.remove("swap");
+      }, 180);
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
+  addEventListener("resize", render);
+  render();
+
+  // Abschnitte blenden beim Scrollen weich ein.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>

@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz – Dayhalo</title>
-<style>
-:root { color-scheme: light dark; --fg:#10141C; --muted:#566070; --bg:#F4F6F9; --card:#fff; --line:#C9D0DA; --accent:#13906F; }
-@media (prefers-color-scheme: dark) { :root { --fg:#F2F4F7; --muted:#A7B0BF; --bg:#10141C; --card:#1B2230; --line:#3A4454; --accent:#3FC8A0; } }
-body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-h1 { font-size:30px; line-height:1.2; } h2 { font-size:21px; margin-top:36px; } h3 { font-size:18px; }
-a { color:var(--accent); } p, li { color:var(--fg); }
-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; font-size:15px; }
-th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
-footer { margin-top:48px; color:var(--muted); font-size:14px; }
-</style>
+<meta name="theme-color" content="#0C1018">
+<link rel="icon" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<main>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="bilder/icon.png" alt="">Dayhalo</a>
+    <nav class="nav-links"><a href="index.html#funktionen">Funktionen</a><a href="index.html#hilfe">Hilfe</a></nav>
+    <a class="pill ghost" href="index.html">Zur Startseite</a>
+  </div>
+</header>
+<main class="doc">
 <h1>Datenschutzerklärung für Dayhalo</h1>
 <p>Stand: Dezember 2026</p>
 <h2>Kurz gesagt</h2>
@@ -50,7 +52,13 @@ footer { margin-top:48px; color:var(--muted); font-size:14px; }
 <p>Dayhalo richtet sich an Menschen ab 16 Jahren. Jüngere sollten die App nur mit Einverständnis ihrer Eltern nutzen.</p>
 <h2>10. Änderungen</h2>
 <p>Wenn sich an Dayhalo etwas ändert, das den Datenschutz betrifft, passe ich diese Erklärung an. Das Datum oben zeigt den aktuellen Stand.</p>
-<footer><a href="index.html">Hilfe</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="privacy.html">Privacy</a> · <a href="impressum.html">Impressum</a></footer>
 </main>
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="bilder/icon.png" alt="">Dayhalo</a>
+    <span>© 2026 SHN Studio</span>
+    <nav><a href="index.html#hilfe">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a><a href="mailto:support@dayhalo.app">support@dayhalo.app</a></nav>
+  </div>
+</footer>
 </body>
 </html>
