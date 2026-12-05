@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einladung – Dayhalo</title>
+<meta name="theme-color" content="#0C1018">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Einladung zu Dayhalo">
+<meta property="og:description" content="Geteilte Ringe: Seht, wann ihr zusammen frei habt.">
+<meta property="og:image" content="https://dayhalo.app/bilder/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="stil.css">
+<style>
+  .invite { max-width: 520px; margin: 56px auto 80px; padding: 40px 32px; text-align: center;
+            background: rgba(22,28,40,.88); border: 1px solid rgba(255,255,255,.06); border-radius: 32px;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .invite h1 { font-size: 30px; font-weight: 800; margin: 18px 0 10px; }
+  .invite p { color: #D5DAE3; line-height: 1.55; }
+  .invite .muted { color: var(--muted); font-size: 15px; }
+  .rings { width: 120px; height: 120px; margin: 0 auto; display: block; }
+  .rings circle { fill: none; stroke-width: 9; stroke-linecap: round; transform-origin: 60px 60px; transform: rotate(-90deg); }
+  .rings .a { stroke: #5B6B82; stroke-dasharray: 289; animation: draw 1.2s ease-out both; }
+  .rings .b { stroke: #3FA7D6; stroke-dasharray: 220; animation: draw 1.2s .2s ease-out both; }
+  .rings .c { stroke: #3FC8A0; stroke-dasharray: 151; animation: draw 1.2s .4s ease-out both, breathe 2.6s 1.6s ease-in-out infinite; }
+  @keyframes draw { from { stroke-dashoffset: 289; } to { stroke-dashoffset: 0; } }
+  @keyframes breathe { 50% { opacity: .55; } }
+  .open { display: inline-flex; justify-content: center; width: 100%; max-width: 320px; margin: 22px auto 6px;
+          padding: 16px 22px; border-radius: 999px; font-weight: 700; font-size: 18px;
+          background: #3FC8A0; color: #0C1018; }
+  .open:hover { text-decoration: none; }
+  .copy { margin-top: 10px; background: none; border: 1px solid rgba(255,255,255,.16); color: var(--fg);
+          border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 15px; cursor: pointer; }
+  .steps { text-align: left; margin: 26px auto 0; max-width: 380px; font-size: 15px; color: var(--muted); list-style: none; padding: 0; }
+  .steps li { margin: 10px 0; }
+  @media (prefers-reduced-motion: reduce) { .rings circle { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="bilder/icon.png" alt="">Dayhalo</a>
+    <a class="pill ghost" href="index.html" id="home">Zur Startseite</a>
+  </div>
+</header>
+<main class="invite">
+  <svg class="rings" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="a" cx="60" cy="60" r="46"/>
+    <circle class="b" cx="60" cy="60" r="35"/>
+    <circle class="c" cx="60" cy="60" r="24"/>
+  </svg>
+  <h1 id="title">Du bist eingeladen</h1>
+  <p id="lead">Jemand möchte die Zeiten in Dayhalo mit dir teilen. Dann seht ihr, wann ihr zusammen frei habt.</p>
+  <p class="muted" id="valid"></p>
+  <a class="open" id="open" href="dayhalo://einladung">In Dayhalo öffnen</a>
+  <div><button class="copy" id="copy" type="button">Link kopieren</button></div>
+  <ul class="steps" id="steps">
+    <li id="s1">Noch kein Dayhalo? Bald im App Store.</li>
+    <li id="s2">Öffnet sich nichts? Öffne Dayhalo, tippe auf „Geteilte Ringe“ und dann auf „Einladung einfügen“. Füge dort diesen Link ein.</li>
+  </ul>
+  <p class="muted" id="privacy" style="margin-top:26px;font-size:13px">Der Schlüssel für eure Verbindung steht im Link hinter dem Zeichen „#“. Dieser Teil bleibt auf deinem Gerät und wird nicht an diese Webseite geschickt. <a href="datenschutz.html" id="privacy-link">Datenschutz</a></p>
+</main>
+<script>
+(function () {
+  var en = !/^de\b/i.test(navigator.language || "de");
+  var t = en ? {
+    lang: "en", home: "Home", title: "You're invited",
+    lead: function (n) { return n + " would like to share their times in Dayhalo with you. Then you can see when you're both free."; },
+    leadAnon: "Someone would like to share their times in Dayhalo with you. Then you can see when you're both free.",
+    valid: function (d) { return "Valid until " + d + ". It can only be accepted once."; },
+    expired: "This invitation has expired. Please ask for a new one.",
+    broken: "This link is incomplete. Please copy the whole link from the message.",
+    open: "Open in Dayhalo", copy: "Copy link", copied: "Copied",
+    s1: "Don't have Dayhalo yet? Coming soon to the App Store.",
+    s2: "Nothing happens? Open Dayhalo, tap “Shared rings” and then “Paste invitation”. Paste this link there.",
+    privacy: "The key for your connection is in the link after the “#” sign. This part stays on your device and is not sent to this website. ",
+    privacyLink: "Privacy", privacyHref: "privacy.html"
+  } : {
+    lang: "de", home: "Zur Startseite", title: "Du bist eingeladen",
+    lead: function (n) { return n + " möchte die Zeiten in Dayhalo mit dir teilen. Dann seht ihr, wann ihr zusammen frei habt."; },
+    leadAnon: "Jemand möchte die Zeiten in Dayhalo mit dir teilen. Dann seht ihr, wann ihr zusammen frei habt.",
+    valid: function (d) { return "Gilt bis " + d + ". Annehmen kann sie nur eine Person."; },
+    expired: "Diese Einladung ist abgelaufen. Bitte um eine neue.",
+    broken: "Dieser Link ist unvollständig. Kopiere bitte den ganzen Link aus der Nachricht.",
+    open: "In Dayhalo öffnen", copy: "Link kopieren", copied: "Kopiert",
+    s1: "Noch kein Dayhalo? Bald im App Store.",
+    s2: "Öffnet sich nichts? Öffne Dayhalo, tippe auf „Geteilte Ringe“ und dann auf „Einladung einfügen“. Füge dort diesen Link ein.",
+    privacy: "Der Schlüssel für eure Verbindung steht im Link hinter dem Zeichen „#“. Dieser Teil bleibt auf deinem Gerät und wird nicht an diese Webseite geschickt. ",
+    privacyLink: "Datenschutz", privacyHref: "datenschutz.html"
+  };
+  function $(id) { return document.getElementById(id); }
+  function bytes(text) {
+    var s = text.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var raw = atob(s), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  document.documentElement.lang = t.lang;
+  $("home").textContent = t.home;
+  $("title").textContent = t.title;
+  $("open").textContent = t.open;
+  $("copy").textContent = t.copy;
+  $("s1").textContent = t.s1;
+  $("s2").textContent = t.s2;
+  $("privacy").firstChild.textContent = t.privacy;
+  $("privacy-link").textContent = t.privacyLink;
+  $("privacy-link").href = t.privacyHref;
+
+  var hash = (location.hash || "").slice(1);
+  var parts = hash.split(".");
+  var name = "", expires = null;
+  try {
+    var data = bytes(parts[0]);
+    if (parts.length !== 2 || data.length !== 52) throw 0;
+    var seconds = ((data[48] << 24) >>> 0) + (data[49] << 16) + (data[50] << 8) + data[51];
+    expires = new Date(seconds * 1000);
+    name = new TextDecoder().decode(bytes(parts[1])).trim().slice(0, 60);
+  } catch (e) {
+    $("lead").textContent = t.broken;
+    $("open").style.display = "none";
+    $("copy").style.display = "none";
+    $("steps").style.display = "none";
+    return;
+  }
+  // Nur als Text einsetzen, nie als HTML.
+  $("lead").textContent = name ? t.lead(name) : t.leadAnon;
+  $("open").href = "dayhalo://einladung#" + hash;
+  if (expires < new Date()) {
+    $("valid").textContent = t.expired;
+  } else {
+    $("valid").textContent = t.valid(expires.toLocaleString(en ? undefined : "de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
+  }
+  $("copy").addEventListener("click", function () {
+    var done = function () { $("copy").textContent = t.copied; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(done, function () {}); }
+  });
+})();
+</script>
+</body>
+</html>
