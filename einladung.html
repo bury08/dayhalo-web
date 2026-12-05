@@ -73,6 +73,8 @@
     lead: function (n) { return n + " would like to share their times in Dayhalo with you. Then you can see when you're both free."; },
     leadAnon: "Someone would like to share their times in Dayhalo with you. Then you can see when you're both free.",
     valid: function (d) { return "Valid until " + d + ". It can only be accepted once."; },
+    groupLead: function (n, g) { return (n || "Someone") + " invites you to the group “" + g + "” in Dayhalo. Then you'll all see when you're free together."; },
+    groupValid: function (d) { return "Valid until " + d + ". The first ones to accept are in."; },
     expired: "This invitation has expired. Please ask for a new one.",
     broken: "This link is incomplete. Please copy the whole link from the message.",
     open: "Open in Dayhalo", copy: "Copy link", copied: "Copied",
@@ -85,6 +87,8 @@
     lead: function (n) { return n + " möchte die Zeiten in Dayhalo mit dir teilen. Dann seht ihr, wann ihr zusammen frei habt."; },
     leadAnon: "Jemand möchte die Zeiten in Dayhalo mit dir teilen. Dann seht ihr, wann ihr zusammen frei habt.",
     valid: function (d) { return "Gilt bis " + d + ". Annehmen kann sie nur eine Person."; },
+    groupLead: function (n, g) { return (n || "Jemand") + " lädt dich in die Gruppe „" + g + "“ bei Dayhalo ein. Dann seht ihr alle, wann ihr zusammen frei habt."; },
+    groupValid: function (d) { return "Gilt bis " + d + ". Die Ersten, die annehmen, sind drin."; },
     expired: "Diese Einladung ist abgelaufen. Bitte um eine neue.",
     broken: "Dieser Link ist unvollständig. Kopiere bitte den ganzen Link aus der Nachricht.",
     open: "In Dayhalo öffnen", copy: "Link kopieren", copied: "Kopiert",
@@ -114,13 +118,15 @@
 
   var hash = (location.hash || "").slice(1);
   var parts = hash.split(".");
-  var name = "", expires = null;
+  var name = "", group = null, expires = null;
   try {
     var data = bytes(parts[0]);
-    if (parts.length !== 2 || data.length !== 52) throw 0;
+    if ((parts.length !== 2 && parts.length !== 3) || data.length !== 52) throw 0;
     var seconds = ((data[48] << 24) >>> 0) + (data[49] << 16) + (data[50] << 8) + data[51];
     expires = new Date(seconds * 1000);
     name = new TextDecoder().decode(bytes(parts[1])).trim().slice(0, 60);
+    // Drei Teile: eine Einladung in eine Gruppe, hinten steht ihr Name.
+    if (parts.length === 3) group = new TextDecoder().decode(bytes(parts[2])).trim().slice(0, 60) || "Dayhalo";
   } catch (e) {
     $("lead").textContent = t.broken;
     $("open").style.display = "none";
@@ -129,12 +135,12 @@
     return;
   }
   // Nur als Text einsetzen, nie als HTML.
-  $("lead").textContent = name ? t.lead(name) : t.leadAnon;
+  $("lead").textContent = group ? t.groupLead(name, group) : (name ? t.lead(name) : t.leadAnon);
   $("open").href = "dayhalo://einladung#" + hash;
   if (expires < new Date()) {
     $("valid").textContent = t.expired;
   } else {
-    $("valid").textContent = t.valid(expires.toLocaleString(en ? undefined : "de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
+    $("valid").textContent = (group ? t.groupValid : t.valid)(expires.toLocaleString(en ? undefined : "de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
   }
   $("copy").addEventListener("click", function () {
     var done = function () { $("copy").textContent = t.copied; };
