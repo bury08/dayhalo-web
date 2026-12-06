@@ -12,6 +12,9 @@
 <link rel="icon" href="bilder/favicon.png">
 <link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
 <link rel="stylesheet" href="stil.css">
+<link rel="alternate" hreflang="de" href="https://dayhalo.app/">
+<link rel="alternate" hreflang="en" href="https://dayhalo.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://dayhalo.app/">
 </head>
 <body>
 <div class="glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -26,9 +29,11 @@
       <a href="#daten">Deine Daten</a>
       <a href="#hilfe">Hilfe</a>
     </nav>
+    <span class="lang" aria-label="Sprache"><b aria-current="true">DE</b><span aria-hidden="true">|</span><a href="en/" hreflang="en" lang="en">EN</a></span>
     <a class="pill" href="#laden">Bald im App Store</a>
   </div>
 </header>
+<div class="lang-hint" id="lang-hint" lang="en" hidden>This website is also available in English. <a href="en/">Switch to English →</a></div>
 
 <main id="top">
   <div class="wrap">
@@ -187,18 +192,18 @@
     </div>
   </section>
 
-  <section class="block" id="english" lang="en" style="padding-top:40px">
+    <section class="block" id="english" lang="en" style="padding-top:40px">
     <div class="wrap">
       <div class="head reveal" style="margin-bottom:0">
         <div class="eyebrow">English</div>
         <h2>About Dayhalo.</h2>
         <p class="lead">Dayhalo is a free day planner app for iPhone. It shows your whole day as a 24-hour ring: work or shifts, sleep, commute, appointments and time for yourself. It tells you when to go to bed, reminds you when to leave, suggests free time for the things that matter to you and helps you keep track of habits.</p>
         <p class="lead" style="margin-top:16px">Signing in is optional. You can sign in with Apple, with Google or with your email address to back up your data and get it back on a new device. With Sign in with Google, Dayhalo only receives your email address and a user ID, uses them only to sign you in to your Dayhalo account and never shares or sells them.</p>
-        <p style="margin-top:18px"><a href="privacy.html">Privacy Policy →</a></p>
+        <p style="margin-top:18px"><a href="en/">Full English website →</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy →</a></p>
       </div>
     </div>
   </section>
-
+  
   <section class="block" id="hilfe" style="padding-top:40px">
     <div class="wrap">
       <div class="head reveal">
@@ -212,7 +217,7 @@
         <details><summary>Wer sieht, was ich mit „Geteilte Ringe“ teile?</summary><p>Nur die Person, die du einlädst. Du bestimmst, was sie sieht und bis wann, zum Beispiel nur Arbeit und Schlafenszeit. Deine Zeiten werden auf deinem iPhone verschlüsselt. Google und ich können sie nicht lesen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></details>
         <details><summary>Wie ändere ich meine Arbeitszeiten oder Schichten?</summary><p>Über „Einstellungen“ oben rechts auf „Heute“. Einzelne Tage änderst du im Kalender mit „Tag ändern“ oder „Tage anmalen“.</p></details>
         <details><summary>Ich bekomme keine Erinnerungen.</summary><p>Prüfe in den iPhone-Einstellungen unter „Mitteilungen“ → „Dayhalo“, ob Mitteilungen erlaubt sind, und im Tab „Erinnerungen“, ob die Art eingeschaltet ist.</p></details>
-        <details><summary>Wie lösche ich alles?</summary><p>Wenn du Zeiten teilst, entferne zuerst unter „Geteilte Ringe“ alle Personen. Dann lösche die App. Dann sind alle Daten auf dem iPhone weg. Sicherungsdateien, die du selbst angelegt hast, löschst du dort, wo du sie abgelegt hast.</p></details>
+        <details><summary>Wie lösche ich alles?</summary><p>Tippe unter „Einstellungen“ → „Deine Daten“ auf „Alle Daten löschen“. Das löscht alles auf deinem iPhone, dein Dayhalo-Konto mit allem darin und beendet alle geteilten Ringe. Danach kannst du die App löschen. Sicherungsdateien, die du selbst angelegt hast, löschst du dort, wo du sie abgelegt hast.</p></details>
       </div>
     </div>
   </section>
@@ -346,6 +351,10 @@
     if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
   }), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Wer sein Gerät nicht auf Deutsch eingestellt hat, sieht oben einen Hinweis auf die englische Seite.
+  const hint = document.getElementById("lang-hint");
+  if (hint && !(navigator.languages || [navigator.language]).some(l => /^de\b/i.test(l || ""))) hint.hidden = false;
 })();
 </script>
 </body>

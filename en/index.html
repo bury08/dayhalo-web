@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dayhalo – Your day as a 24-hour ring</title>
+<meta name="description" content="Dayhalo is a free day planner app for iPhone. It shows your whole day as a ring: work or shifts, sleep, commute, appointments and time for yourself.">
+<meta name="theme-color" content="#0C1018">
+<meta property="og:title" content="Dayhalo – Your day as a 24-hour ring">
+<meta property="og:description" content="Work, shifts, sleep, appointments and time for yourself in one ring.">
+<meta property="og:image" content="https://dayhalo.app/bilder/icon.png">
+<link rel="icon" href="../bilder/favicon.png">
+<link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="../stil.css">
+<link rel="alternate" hreflang="de" href="https://dayhalo.app/">
+<link rel="alternate" hreflang="en" href="https://dayhalo.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://dayhalo.app/">
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="../bilder/icon.png" alt="">Dayhalo</a>
+    <nav class="nav-links">
+      <a href="#ring">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#data">Your data</a>
+      <a href="#help">Help</a>
+    </nav>
+    <span class="lang" aria-label="Language"><a href="../" hreflang="de" lang="de">DE</a><span aria-hidden="true">|</span><b aria-current="true">EN</b></span>
+    <a class="pill" href="#laden">Soon on the App Store</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="soon-dot"></span>Coming soon · Free</div>
+        <h1 style="margin-top:14px">Your whole day.<br><span class="ring-word">One ring.</span></h1>
+        <p class="lead">Dayhalo is a free day planner app for iPhone. Work or shifts, sleep, commute, appointments and time for yourself: Dayhalo shows everything at a glance, as a ring over 24 hours. Set up in a minute.</p>
+        <div class="hero-actions">
+          <div class="stores"><span class="store soon" aria-label="Coming soon to the App Store, not available yet"><small>Coming soon to the</small><b>App Store</b></span><span class="store soon" aria-label="Coming soon on Google Play, not available yet"><small>Coming soon on</small><b>Google Play</b></span></div>
+        </div>
+        <a class="more-link" href="#ring">How it works ↓</a>
+        <div class="facts">
+          <span><i style="background:var(--work)"></i>For regular hours and shifts</span>
+          <span><i style="background:var(--family)"></i>Reminds you in time</span>
+          <span><i style="background:var(--sleep)"></i>In 6 languages</span>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <div class="phone"><img src="../bilder/en/01_heute.jpg" alt="Dayhalo on iPhone: the day as a ring with work, sleep and commute" width="660" height="1434"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Der Ring füllt sich beim Scrollen -->
+  <section class="story" id="ring" aria-label="A day in Dayhalo">
+    <div class="story-sticky">
+      <div class="ring-box">
+        <div class="ring-glow" id="glow" aria-hidden="true"></div>
+        <svg viewBox="-200 -200 400 400" aria-hidden="true">
+          <circle r="150" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="34"/>
+          <g id="segments" transform="rotate(-90)"></g>
+          <circle id="quota-track" r="112" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10" opacity="0"/>
+          <circle id="quota" r="112" fill="none" stroke="#3FC8A0" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/>
+          <g fill="#7D8798" font-size="13" font-weight="600" text-anchor="middle" font-family="-apple-system, sans-serif">
+            <text x="0" y="-180">0</text><text x="186" y="5">6</text><text x="0" y="192">12</text><text x="-186" y="5">18</text>
+          </g>
+          <circle id="now" r="11" fill="#F2F4F7" stroke="#0C1018" stroke-width="5" opacity="0"/>
+        </svg>
+        <div class="ring-center" id="center"><div><div class="label" id="c-label">Now</div><div class="title" id="c-title">Your day</div><div class="time" id="c-time">24 hours</div></div></div>
+      </div>
+      <div>
+        <div class="steps">
+          <article class="step on">
+            <span class="tag"><i style="background:var(--fg)"></i>A day in Dayhalo</span>
+            <h2>24 hours at a glance.</h2>
+            <p>Midnight at the top, noon at the bottom. Keep scrolling and watch an ordinary day fill up.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--sleep)"></i>Sleep</span>
+            <h2>Sleep that fits your day.</h2>
+            <p>Dayhalo works out when you should go to bed: to suit an early shift, a night shift or a day off. And reminds you in time.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--work)"></i>Work and commute</span>
+            <h2>Work or shifts.</h2>
+            <p>Regular hours, flexitime or early, late and night shifts. Dayhalo includes your commute, and your overtime and holidays too.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--hobby)"></i>Time for you</span>
+            <h2>Time for what matters to you.</h2>
+            <p>Dayhalo finds free gaps and suggests them to you, for example for sport, reading or friends. You decide.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--family)"></i>Family and appointments</span>
+            <h2>Family and appointments.</h2>
+            <p>Appointments from your iPhone calendar, including Google or Outlook, appear right in the ring. If you like, you can share your plan with your family.</p>
+          </article>
+          <article class="step">
+            <span class="tag"><i style="background:var(--accent)"></i>Habits</span>
+            <h2>And your habits?</h2>
+            <p>Tick them off and watch your streaks grow, along with your rate for the day, week, month and year. Or quit something: Dayhalo counts the days for you.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Features</div>
+        <h2>For every stage of life.</h2>
+        <p class="lead">Shifts, office, school, university, parental leave or retirement: Dayhalo briefly asks what you are doing right now and builds your day from that.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(242,181,68,.16);color:var(--work)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Shifts and calendar</h3>
+          <p>Shift patterns from a template or set up yourself. Holidays, sick days, swaps and extra shifts with just a few taps. Public and school holidays for your German state.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(140,143,240,.16);color:var(--sleep)"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+          <h3>Sleep with a plan</h3>
+          <p>When you should go to bed, to suit your next shift. If you like, with your real nights from Apple Health.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(240,122,80,.16);color:var(--hobby)"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
+          <h3>Ideas for free time</h3>
+          <p>Say what you want more time for. Dayhalo looks for suitable gaps, includes the journey and asks afterwards: Done?</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(63,200,160,.16);color:var(--accent)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div>
+          <h3>Habits and rate <span class="badge-new">New</span></h3>
+          <p>Tick off, build streaks and see what percentage you manage. Important things count more. With one tap for the day, week, month or year.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(79,209,217,.16);color:var(--appointment)"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div>
+          <h3>Reminders and widget</h3>
+          <p>Reminders to leave and to go to bed. A widget for the Home Screen and Lock Screen and a Live Activity with a countdown.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" style="background:rgba(255,154,165,.16);color:var(--faith)"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div>
+          <h3>Faith, if you like</h3>
+          <p>Optional reminders for prayer or meditation, for all faiths. Discreet if you prefer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Take a look</div>
+        <h2>Beautifully simple.</h2>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><div class="phone"><img src="../bilder/en/01_heute.jpg" alt="Today: the day as a ring" loading="lazy" width="660" height="1434"></div><figcaption><b>Today</b>What is on now and what comes next.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="../bilder/en/02_kalender.jpg" alt="Calendar with shifts" loading="lazy" width="660" height="1434"></div><figcaption><b>Calendar</b>Shifts, holidays and public holidays for the month.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="../bilder/en/03_vorschlag.jpg" alt="Suggestion for free time" loading="lazy" width="660" height="1434"></div><figcaption><b>Suggestions</b>Free time for sport, reading or family.</figcaption></figure>
+        <figure class="reveal"><div class="phone"><img src="../bilder/en/04_aufhoeren.jpg" alt="One week smoke-free" loading="lazy" width="660" height="1434"></div><figcaption><b>Quit</b>Count days, save money, celebrate goals.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="data">
+    <div class="wrap">
+      <div class="privacy reveal">
+        <div>
+          <div class="eyebrow">Your data</div>
+          <h2>Your data belongs to you.</h2>
+          <p class="lead">Without signing in, everything you enter stays on your iPhone. Signing in is optional: with Apple, Google or email, your data is stored securely in your Dayhalo account at Google Firebase in Frankfurt, Germany, and is back on every new device. With Sign in with Google, Dayhalo only receives your email address and a user ID, uses them only to sign you in and never shares or sells them. Times you share with others are end-to-end encrypted.</p>
+          <p style="margin-top:18px"><a href="../privacy.html">Read the Privacy Policy →</a></p>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>You decide</b><span>You turn calendar access, notifications and sharing on and off yourself.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Only what is needed</b><span>Dayhalo only asks for what it needs for your day.</span></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Backup as a file</b><span>Whenever you want, for example for a new iPhone.</span></div></li>
+        </ul>
+      </div>
+      <div class="head reveal" style="margin-top:100px;margin-bottom:0">
+        <div class="eyebrow">Languages</div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px)">In your language.</h2>
+        <div class="langs"><span>Deutsch</span><span>English</span><span>Türkçe</span><span>العربية</span><span>Italiano</span><span>Polski</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="block" id="help" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Help</div>
+        <h2>Frequently asked questions.</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Do I have to sign in?</summary><p>No, signing in is optional. Tap "Start without signing in" when you first open the app, and your data stays only on your iPhone. If you sign in with Apple, Google or your email address, your data is backed up in your Dayhalo account (at Google Firebase in Frankfurt, Germany) and is back on every new device. With email, you first confirm your address with a link we send you. No email? Please also check your spam folder.</p></details>
+        <details><summary>What does Dayhalo get from Google when I sign in with Google?</summary><p>Only your email address and a user ID. Dayhalo uses them only to sign you in to your Dayhalo account. It has no access to your Gmail, contacts, calendar or anything else in your Google account, and it never shares or sells this data. More in the <a href="../privacy.html">Privacy Policy</a>.</p></details>
+        <details><summary>Where is my data?</summary><p>On your iPhone. If you are signed in, a copy is also stored in your Dayhalo account. If you share times with others using "Shared rings", exactly those times are sent encrypted via Google Firebase. Under "Settings" → "Your data" you can create a backup file with "Back up data" and read it on another iPhone with "Load data".</p></details>
+        <details><summary>I have a new iPhone. Is my data gone?</summary><p>No. If you are signed in, just sign in the same way on the new iPhone and everything is back. Without signing in, use an iCloud backup, Quick Start or the backup file.</p></details>
+        <details><summary>Who sees what I share with "Shared rings"?</summary><p>Only the person you invite. You decide what they see and until when, for example only work and bedtime. Your times are encrypted on your iPhone. Neither Google nor I can read them.</p></details>
+        <details><summary>How do I change my working hours or shifts?</summary><p>In "Settings" at the top right of "Today". To change single days, use "Change day" or "Paint days" in the calendar.</p></details>
+        <details><summary>I don't get any reminders.</summary><p>In your iPhone settings, check under "Notifications" → "Dayhalo" that notifications are allowed, and in the "Reminders" tab that the type is turned on.</p></details>
+        <details><summary>How do I delete everything?</summary><p>Under "Settings" → "Your data", tap "Delete all data". This deletes everything on your iPhone and your Dayhalo account with everything in it, and ends all shared rings. After that you can delete the app. Backup files you made yourself, you delete where you stored them.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="laden">
+    <div class="wrap reveal">
+      <img src="../bilder/icon.png" alt="">
+      <h2>Ready for your day?</h2>
+      <p class="lead">Questions or ideas? Feel free to write to me: <a href="mailto:support@dayhalo.app">support@dayhalo.app</a></p>
+      <p class="soon-note">Dayhalo is coming soon, first for iPhone, then for Android.</p>
+      <div class="hero-actions"><div class="stores"><span class="store soon" aria-label="Coming soon to the App Store, not available yet"><small>Coming soon to the</small><b>App Store</b></span><span class="store soon" aria-label="Coming soon on Google Play, not available yet"><small>Coming soon on</small><b>Google Play</b></span></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="../en/"><img src="../bilder/icon.png" alt="">Dayhalo</a>
+    <span>© 2026 SHN Studio</span>
+    <nav><a href="../en/#help">Help</a><a href="../privacy.html">Privacy Policy</a><a href="../impressum.html" hreflang="de">Legal notice (Impressum)</a><a href="mailto:support@dayhalo.app">support@dayhalo.app</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  // Ein Beispieltag: Beginn und Länge in Minuten ab Mitternacht, dazu der Abschnitt beim Scrollen (0 bis 1).
+  const parts = [
+    { color: "#8C8FF0", start: 1380, len: 450, from: .03, to: .20 },
+    { color: "#8B95A5", start: 435,  len: 30,  from: .20, to: .23 },
+    { color: "#F2B544", start: 480,  len: 540, from: .23, to: .40 },
+    { color: "#8B95A5", start: 1020, len: 30,  from: .40, to: .43 },
+    { color: "#F07A50", start: 1060, len: 80,  from: .43, to: .55 },
+    { color: "#3FC8A0", start: 1145, len: 115, from: .55, to: .66 },
+    { color: "#4FD1D9", start: 1270, len: 50,  from: .66, to: .72 },
+  ];
+  const quotaRange = [.72, .92], quotaValue = 79;
+  const steps = [
+    { at: 0,   label: "Now",         title: "Your day", time: "24 hours",      color: "#F2F4F7" },
+    { at: .02, label: "At night",    title: "Sleep",   time: "23:00 – 06:30",   color: "#8C8FF0" },
+    { at: .20, label: "Daytime",     title: "Work",   time: "08:00 – 17:00",   color: "#F2B544" },
+    { at: .43, label: "Suggestion",  title: "Sport",    time: "17:40 – 19:00",   color: "#F07A50" },
+    { at: .55, label: "Evening",     title: "Family",  time: "19:05 – 21:00",   color: "#3FC8A0" },
+    { at: .72, label: "This week",   title: "79 %",     time: "Goal reached",   color: "#3FC8A0" },
+  ];
+
+  const segs = document.getElementById("segments"), glow = document.getElementById("glow");
+  const make = (group, part, width) => {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", 150); c.setAttribute("fill", "none");
+    c.setAttribute("stroke", part.color); c.setAttribute("stroke-width", width);
+    c.setAttribute("pathLength", 1440); c.setAttribute("stroke-dasharray", "0 1440");
+    c.setAttribute("stroke-dashoffset", -part.start);
+    group.appendChild(c); return c;
+  };
+  parts.forEach(p => { p.el = make(segs, p, 34); });
+
+  const story = document.getElementById("ring");
+  const now = document.getElementById("now"), quota = document.getElementById("quota"), quotaTrack = document.getElementById("quota-track");
+  const center = document.getElementById("center"), cl = document.getElementById("c-label"), ct = document.getElementById("c-title"), cti = document.getElementById("c-time");
+  const stepEls = [...document.querySelectorAll(".step")];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, shown = -1, target = 0, running = false, last = 0;
+
+  // Wo man gerade auf der Seite ist (0 bis 1). Der Ring läuft dem weich hinterher, statt zu springen.
+  const sticky = story.querySelector(".story-sticky"), nav = document.querySelector(".nav");
+  function measure() {
+    const navH = nav ? nav.offsetHeight : 0;
+    document.documentElement.style.setProperty("--nav-h", navH + "px");
+    const rect = story.getBoundingClientRect();
+    const total = story.offsetHeight - sticky.offsetHeight;
+    target = clamp((navH - rect.top) / total);
+  }
+  function tick(time) {
+    const dt = last ? Math.min(64, time - last) : 16;
+    last = time;
+    const diff = target - shown;
+    if (calm || shown < 0 || Math.abs(diff) < 0.0004) shown = target;
+    else shown += diff * (1 - Math.pow(0.86, dt / 16.7));
+    render(shown);
+    if (shown !== target) requestAnimationFrame(tick);
+    else { running = false; last = 0; }
+  }
+  function wake() {
+    measure();
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  function render(p) {
+    let cursor = null;
+    for (const part of parts) {
+      const t = clamp((p - part.from) / (part.to - part.from));
+      const d = (part.len * t).toFixed(2);
+      const dash = `${d} ${1440 - d}`;
+      part.el.setAttribute("stroke-dasharray", dash);
+      if (t > 0) cursor = (part.start + part.len * t) % 1440;
+    }
+    if (cursor === null) { now.setAttribute("opacity", 0); }
+    else {
+      const a = cursor / 1440 * 2 * Math.PI - Math.PI / 2;
+      now.setAttribute("cx", (150 * Math.cos(a)).toFixed(2));
+      now.setAttribute("cy", (150 * Math.sin(a)).toFixed(2));
+      now.setAttribute("opacity", 1);
+    }
+    const q = clamp((p - quotaRange[0]) / (quotaRange[1] - quotaRange[0]));
+    quota.setAttribute("stroke-dasharray", `${(quotaValue * q).toFixed(2)} 100`);
+    quotaTrack.setAttribute("opacity", q > 0 ? 1 : 0);
+    quota.setAttribute("opacity", q > 0 ? 1 : 0);
+    glow.style.opacity = (0.08 + 0.42 * clamp(p / 0.72)).toFixed(3);
+
+    let index = 0;
+    steps.forEach((s, i) => { if (p >= s.at) index = i; });
+    if (index !== current) {
+      current = index;
+      stepEls.forEach((el, i) => el.classList.toggle("on", i === index));
+      center.classList.add("swap");
+      setTimeout(() => {
+        const s = steps[index];
+        cl.textContent = s.label; ct.textContent = s.title; cti.textContent = s.time; ct.style.color = s.color;
+        center.classList.remove("swap");
+      }, 180);
+    }
+  }
+  addEventListener("scroll", wake, { passive: true });
+  addEventListener("resize", wake);
+  wake();
+
+  // Abschnitte blenden beim Scrollen weich ein.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Wer sein Gerät nicht auf Deutsch eingestellt hat, sieht oben einen Hinweis auf die englische Seite.
+  const hint = document.getElementById("lang-hint");
+  if (hint && !(navigator.languages || [navigator.language]).some(l => /^de\b/i.test(l || ""))) hint.hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -247,3 +247,23 @@ footer.site nav a { color: var(--muted); }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Sprache umschalten: DE | EN */
+.lang { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lang a { color: var(--muted); padding: 4px 2px; }
+.lang a:hover { color: var(--fg); text-decoration: none; }
+.lang b { color: var(--fg); padding: 4px 2px; }
+.nav-links + .lang { margin-left: 4px; }
+.lang-hint { text-align: center; font-size: 14px; padding: 9px 16px; background: rgba(63,200,160,.12); color: var(--fg); border-bottom: 1px solid rgba(255,255,255,.06); }
+@media (max-width: 900px) {
+  .nav .lang { margin-left: auto; }
+  .nav .lang + .pill { margin-left: 0; }
+}
+.nav .brand { flex-shrink: 0; }
+/* Auf schmalen Handys ist oben nur Platz für Logo und DE | EN. Die Store-Knöpfe stehen gleich darunter. */
+@media (max-width: 600px) {
+  .nav .lang ~ .pill:not(.ghost) { display: none; }
+}
+@media (max-width: 480px) {
+  .nav .lang ~ .pill.ghost { display: none; }
+}
