@@ -160,7 +160,7 @@ section.block { padding: 120px 0; }
 .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .badge-new { font-size: 12px; font-weight: 700; color: var(--bg); background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 3px; }
 
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; align-items: start; }
+.gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; align-items: start; }
 .gallery figure { margin: 0; text-align: center; }
 .gallery figure:nth-child(even) { margin-top: 56px; }
 .gallery .phone { border-radius: 38px; padding: 8px; }
@@ -207,6 +207,7 @@ footer.site nav a { color: var(--muted); }
 .grid .reveal:nth-child(3n+2), .gallery .reveal:nth-child(2) { transition-delay: .1s; }
 .grid .reveal:nth-child(3n), .gallery .reveal:nth-child(3) { transition-delay: .2s; }
 .gallery .reveal:nth-child(4) { transition-delay: .3s; }
+.gallery .reveal:nth-child(5) { transition-delay: .4s; }
 
 /* Rechtstexte */
 .doc { max-width: 800px; margin: 48px auto 80px; background: rgba(22,28,40,.88); border: 1px solid rgba(255,255,255,.06); border-radius: 32px; padding: 48px 52px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -232,7 +233,7 @@ footer.site nav a { color: var(--muted); }
   .step h2 { font-size: 28px; margin: 10px 0 8px; }
   .step .tag { font-size: 14px; padding: 5px 11px; }
   .grid { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
+  .gallery { grid-template-columns: repeat(5, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
   .gallery figure { scroll-snap-align: center; }
   .gallery figure:nth-child(even) { margin-top: 0; }
   .privacy { grid-template-columns: 1fr; padding: 32px 22px; border-radius: 28px; }
