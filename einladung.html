@@ -60,7 +60,7 @@
   <a class="open" id="open" href="dayhalo://einladung">In Dayhalo öffnen</a>
   <div><button class="copy" id="copy" type="button">Link kopieren</button></div>
   <ul class="steps" id="steps">
-    <li id="s1">Noch kein Dayhalo? Bald im App Store.</li>
+    <li id="s1">Noch kein Dayhalo? Bald im App Store und bei Google Play.</li>
     <li id="s2">Öffnet sich nichts? Öffne Dayhalo, tippe auf „Geteilte Ringe“ und dann auf „Einladung einfügen“. Füge dort diesen Link ein.</li>
   </ul>
   <p class="muted" id="privacy" style="margin-top:26px;font-size:13px">Der Schlüssel für eure Verbindung steht im Link hinter dem Zeichen „#“. Dieser Teil bleibt auf deinem Gerät und wird nicht an diese Webseite geschickt. <a href="datenschutz.html" id="privacy-link">Datenschutz</a></p>
@@ -78,7 +78,7 @@
     expired: "This invitation has expired. Please ask for a new one.",
     broken: "This link is incomplete. Please copy the whole link from the message.",
     open: "Open in Dayhalo", copy: "Copy link", copied: "Copied",
-    s1: "Don't have Dayhalo yet? Coming soon to the App Store.",
+    s1: { ios: "Don't have Dayhalo yet? Coming soon to the App Store.", android: "Don't have Dayhalo yet? Coming soon to Google Play.", other: "Don't have Dayhalo yet? Coming soon to the App Store and Google Play." },
     s2: "Nothing happens? Open Dayhalo, tap “Shared rings” and then “Paste invitation”. Paste this link there.",
     privacy: "The key for your connection is in the link after the “#” sign. This part stays on your device and is not sent to this website. ",
     privacyLink: "Privacy", privacyHref: "privacy.html"
@@ -92,7 +92,7 @@
     expired: "Diese Einladung ist abgelaufen. Bitte um eine neue.",
     broken: "Dieser Link ist unvollständig. Kopiere bitte den ganzen Link aus der Nachricht.",
     open: "In Dayhalo öffnen", copy: "Link kopieren", copied: "Kopiert",
-    s1: "Noch kein Dayhalo? Bald im App Store.",
+    s1: { ios: "Noch kein Dayhalo? Bald im App Store.", android: "Noch kein Dayhalo? Bald bei Google Play.", other: "Noch kein Dayhalo? Bald im App Store und bei Google Play." },
     s2: "Öffnet sich nichts? Öffne Dayhalo, tippe auf „Geteilte Ringe“ und dann auf „Einladung einfügen“. Füge dort diesen Link ein.",
     privacy: "Der Schlüssel für eure Verbindung steht im Link hinter dem Zeichen „#“. Dieser Teil bleibt auf deinem Gerät und wird nicht an diese Webseite geschickt. ",
     privacyLink: "Datenschutz", privacyHref: "datenschutz.html"
@@ -110,7 +110,10 @@
   $("title").textContent = t.title;
   $("open").textContent = t.open;
   $("copy").textContent = t.copy;
-  $("s1").textContent = t.s1;
+  // Wer ein Android-Handy hat, braucht Google Play, auf dem iPhone den App Store.
+  var ua = navigator.userAgent || "";
+  var system = /Android/i.test(ua) ? "android" : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? "ios" : "other";
+  $("s1").textContent = t.s1[system];
   $("s2").textContent = t.s2;
   $("privacy").firstChild.textContent = t.privacy;
   $("privacy-link").textContent = t.privacyLink;
