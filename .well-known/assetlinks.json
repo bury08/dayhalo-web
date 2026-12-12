@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.dayhalo.app",
       "sha256_cert_fingerprints": [
-        "04:25:0A:21:7A:7E:F0:E6:D4:58:2E:77:28:CB:76:9C:21:6C:24:9F:06:46:9F:41:C0:39:A0:88:61:74:65:C6"
+        "04:25:0A:21:7A:7E:F0:E6:D4:58:2E:77:28:CB:76:9C:21:6C:24:9F:06:46:9F:41:C0:39:A0:88:61:74:65:C6",
+        "04:45:E1:CF:5D:2F:12:41:A8:EC:89:2D:FE:8D:CB:18:F0:10:0F:1C:6A:31:72:6F:13:E6:7E:69:BB:37:2E:07"
       ]
     }
   }
